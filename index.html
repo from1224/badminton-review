@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="两次上网跨步同步对比，逐帧查看右脚落地、制动与回位。">
+<link rel="icon" href="data:,">
+<title>上网最后一步 · 羽毛球动作复盘</title>
+<style>
+:root{color-scheme:dark;--base:#091a20;--ink:#f6f7ee;--dim:#b0c5c6;--green:#60efc1;--warn:#ff996d;--line:#2a4449}
+*{box-sizing:border-box}body{margin:0;background:var(--base);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{width:min(100% - 40px,1024px);margin:24px auto 48px}header,.spread,.tools,.playrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:15px;font-weight:600;color:var(--dim);font-size:14px;border-bottom:1px solid var(--line)}a{color:var(--green);text-underline-offset:4px}
+header b{color:var(--green)}header b:before{content:"";display:inline-block;width:16px;height:14px;background:repeating-linear-gradient(to right,var(--green) 0 3px,transparent 3px 6px);transform:skew(-20deg);margin-right:10px;vertical-align:-1px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.6vw,42px);letter-spacing:-.03em;line-height:1.3}h2{font-size:25px;margin:12px 0}p{color:var(--dim)}.hero{margin:24px 0 20px}.hero p{margin-top:5px}.hero strong{font-size:50px;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}.hero small{font-size:20px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#163036}figcaption{position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:8px;color:var(--green);background:#091a20e8;font-weight:650;font-variant-numeric:tabular-nums;font-size:14px}figure:first-child figcaption,.orange{color:var(--warn)}canvas{display:block;width:100%;height:auto}
+.tools{margin:16px 0 4px}.playrow{gap:8px}button,select{font:inherit;font-size:15px;font-weight:600;border:1px solid #416368;background:#112d34;color:var(--ink);border-radius:9px;min-height:40px;padding:6px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true],.primary{color:#0b2226;background:var(--green);border-color:transparent}
+input{accent-color:var(--green)}#seek{width:100%;margin:14px 0;display:block;cursor:ew-resize}#read{font-variant-numeric:tabular-nums;color:var(--green);font-size:15px}
+#note{background:#122f36;border-left:4px solid var(--green);border-radius:0 10px 10px 0;margin:17px 0;padding:16px 22px;font-size:17px}#note b{color:var(--green);margin-right:10px}.muted,footer{color:var(--dim);font-size:14px}
+section{padding-top:18px;margin-top:28px;border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:172px 62px auto;gap:16px;padding:14px 0;align-items:center;border-bottom:1px solid var(--line)}.row b{font-size:22px;color:var(--green)}.row b.needs{color:var(--warn)}.row p{font-size:15px}.row span{font-weight:600}.row small{display:block;color:var(--dim);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}.more{display:grid;grid-template-columns:minmax(230px,355px) 1fr;gap:30px;align-items:center}video{display:block;width:100%;max-height:75vh;background:#041014;border-radius:12px}.more .playrow{justify-content:start;margin:15px 0}.more p{margin:8px 0 18px}.more b{color:var(--green)}footer{padding-top:24px;line-height:1.9}
+@media(min-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}canvas{max-height:47vh;object-fit:contain}figure{background:#10262c}figcaption{left:16px;top:12px}}
+@media(max-width:700px){main{width:calc(100% - 26px);margin-top:13px}body{font-size:15px}header{font-size:12px;gap:4px}.hero{margin:16px 0}.hero strong{font-size:30px}.hero small{font-size:14px}.hero p{font-size:14px}.hero{gap:6px}.grid{gap:6px}figcaption{left:4px;top:4px;font-size:11px;padding:1px 5px}figure{border-radius:8px}.tools,.playrow{gap:6px}.tools{margin-top:10px}.tools{justify-content:start}button,select{font-size:13px;padding:5px 9px;min-height:38px}.row{grid-template-columns:1fr 50px;gap:4px}.row p{grid-column:span 2}.row small{display:inline-block;margin-left:12px}.more{grid-template-columns:1fr;gap:12px}#note{padding:12px;font-size:15px}.muted,footer{font-size:13px}h2{font-size:22px}.more video{max-height:65vh}.more div{grid-row:1}.tools label{font-size:14px}#read{font-size:13px}}
+</style>
+<main>
+<header><b>羽毛球  /  多球训练</b><span>黑衣白鞋 · 右手持拍　 01:14 – 01:29</span></header>
+<div class="spread hero"><div><h1>上网最后一步，怎么收稳？</h1><p>把两趟右脚落地的画面对齐，看看接下来的 0.2 秒。</p></div><strong>7.0 <small>/ 10</small></strong></div>
+<div class="grid">
+<figure><canvas id="a" width="744" height="700" aria-label="第一次上网，橙线连接肩和髋"></canvas><figcaption>第一次　<span id="ta"></span></figcaption></figure>
+<figure><canvas id="b" width="744" height="700" aria-label="第二次上网，绿线连接肩和髋"></canvas><figcaption>第二次　<span id="tb"></span></figcaption></figure>
+</div>
+<div class="tools"><div class="playrow"><button id="toggle" class="primary">慢放对比</button><button id="prev">上一帧</button><button id="next">下一帧</button><select id="speed" aria-label="回放速度"><option value="0.125">⅛ 倍速</option><option value="0.25" selected>¼ 倍速</option><option value="0.5">½ 倍速</option><option value="1">原速</option></select></div>
+<div class="playrow"><label><input type="checkbox" id="draw" checked> 肩髋连线</label>　<span id="read"></span></div></div>
+<input type="range" id="seek" min="-5" max="20" value="6" step="1" aria-label="相对右脚落地的帧数">
+<div class="playrow"><button data-pos="-5">跨出前</button><button data-pos="0">右脚落地</button><button data-pos="6">落地后 0.2 秒</button><button data-pos="15">回位</button></div>
+<div id="note"></div>
+<p class="muted">以右脚全掌着地附近为第 0 帧。两次喂球有差异，比较的是身体怎样停住和回位。肩髋连线按可见位置手工标注，部分中间帧用相邻位置估算。可关闭连线或用方向键逐帧看。</p>
+<section class="more">
+<video id="vid" playsinline controls preload="metadata" poster="./assets/poster.png" src="./assets/review.mp4"></video>
+<div><h2>在原画面上看怎么改</h2><p>点选动作，直接跳到慢放视频里的画线讲解。橙色标出第一次的姿势，绿色虚线示意调整方向。</p>
+<div class="playrow"><button data-jump="10.6">后场架拍</button><button data-jump="17.6">回拍准备</button><button data-jump="26.5">跨步</button><button data-jump="44.5">纠正示意</button><button data-jump="50.3">第二次实拍</button></div>
+<h2>下次只练最后一步</h2>
+<p><b>第一组 · 5 次慢练</b><br>从离目标一步的位置开始。右脚跨向球，脚跟先落，滚到全脚掌，膝盖沿脚尖方向弯曲。左臂向后展开，停一拍，看看自己能否稳住。</p>
+<p><b>第二组 · 5 次连做</b><br>取消停顿，模拟击球后直接用右脚蹬回，拍回身前。每次回看都问自己，脚落地后还要先把胸口大幅抬起来，才能往回走吗？</p>
+</div></section>
+<section><h2>这 15 秒怎么打分</h2>
+<p class="muted">五项各 10 分，等权取平均。8 分表示两次都能做出要点，7 分表示能完成但有波动，6 分表示动作有了，时机或稳定性还可以改。评分只针对这段训练。</p>
+<div class="row"><span>后场架拍<small>01:16.80 · 01:25.93</small></span><b>8</b><p>调整脚步时就举起左手、右肘离身，留出了挥拍空间。继续边退边准备，在右肩上方稍靠前找击球点。</p></div>
+<div class="row"><span>回拍准备<small>01:18.30 · 01:27.30</small></span><b class="needs">6</b><p>两次向前时，拍头都还在手下方，随后才抬起。随挥自然结束后，接前场球时可让拍头随第一步更早回到身前。</p></div>
+<div class="row"><span>跨步与左臂配合<small>01:19.27 · 01:28.30</small></span><b>8</b><p>两次都用右脚朝球跨出，左臂能向后展开。保留这个配合，最后一步的长度随来球距离调整。</p></div>
+<div class="row"><span>前场制动<small>01:19.47 · 01:28.50</small></span><b class="needs">6</b><p>第一趟肩髋几乎齐平。第二趟前腿屈曲更多，肩还在髋上方。低球允许前倾，重点是让腿承担更多缓冲，避免跨完后胸口继续下坠。</p></div>
+<div class="row"><span>回位衔接<small>01:19.77 · 01:28.80</small></span><b>7</b><p>两趟都能收回，第一趟多了明显的抬身过程。用前脚蹬地让髋往回走，后脚自然跟进，不必先把身体站直。</p></div>
+</section>
+<footer>原片为单机位、约 30 帧每秒。右侧出画和触球模糊的部分不计分，无法可靠判断握拍细节、精确触球点或出球质量。<br>技术参考为世界羽联《Shuttle Time》教师手册中的<a href="https://www.badminton.org.au/wp-content/uploads/2022/11/1.-BWF-ST-Teachers-Manual_Inclusivity_ENGLISH.pdf#page=49">跨步</a>、<a href="https://www.badminton.org.au/wp-content/uploads/2022/11/1.-BWF-ST-Teachers-Manual_Inclusivity_ENGLISH.pdf#page=73">回位</a>和<a href="https://www.badminton.org.au/wp-content/uploads/2022/11/1.-BWF-ST-Teachers-Manual_Inclusivity_ENGLISH.pdf#page=74">正手头顶击球</a>。评分为本次观察判断。</footer>
+</main>
+<script src="./assets/frames.js"></script>
+<script>
+const marks={"2373":[[222,498],[259,560]],"2374":[[207,501],[249.5,563.5]],"2375":[[192,504],[240,567]],"2376":[[176.5,510.5],[226,571.5]],"2377":[[161,517],[212,576]],"2378":[[149,525],[205,578]],"2379":[[138,533],[195,574]],"2380":[[127.5,539.5],[189.5,574]],"2381":[[117,546],[184,574]],"2382":[[111.66666666666667,547.6666666666666],[179,572.3333333333334]],"2383":[[106.33333333333333,549.3333333333334],[174,570.6666666666666]],"2384":[[101,551],[169,569]],"2385":[[96,549],[167,570]],"2386":[[94.33333333333333,544.3333333333334],[162.66666666666666,568.6666666666666]],"2387":[[92.66666666666667,539.6666666666666],[158.33333333333334,567.3333333333334]],"2388":[[91,535],[154,566]],"2389":[[93.75,529.75],[152.5,565.75]],"2390":[[96.5,524.5],[151,565.5]],"2391":[[99.25,519.25],[149.5,565.25]],"2392":[[102,514],[148,565]],"2393":[[106.66666666666667,505.3333333333333],[149.33333333333334,565]],"2394":[[111.33333333333333,496.6666666666667],[150.66666666666666,565]],"2395":[[116,488],[152,565]],"2396":[[121.33333333333333,486],[156.66666666666666,565.6666666666666]],"2397":[[126.66666666666667,484],[161.33333333333334,566.3333333333334]],"2398":[[132,482],[166,567]],"2644":[[220,476],[253,563]],"2645":[[205.5,478.5],[242.5,563.5]],"2646":[[191,481],[232,564]],"2647":[[179.5,485],[216,565]],"2648":[[168,489],[200,566]],"2649":[[158,496],[184,573]],"2650":[[145,504],[174,574]],"2651":[[134,508],[168.5,576.5]],"2652":[[123,512],[163,579]],"2653":[[118,513],[159.33333333333334,578.3333333333334]],"2654":[[113,514],[155.66666666666666,577.6666666666666]],"2655":[[108,515],[152,577]],"2656":[[105,515],[151,577]],"2657":[[106.33333333333333,511],[150,574.3333333333334]],"2658":[[107.66666666666667,507],[149,571.6666666666666]],"2659":[[109,503],[148,569]],"2660":[[111.75,498.5],[146.75,567.75]],"2661":[[114.5,494],[145.5,566.5]],"2662":[[117.25,489.5],[144.25,565.25]],"2663":[[120,485],[143,564]],"2664":[[124.66666666666667,482],[145.33333333333334,563]],"2665":[[129.33333333333334,479],[147.66666666666666,562]],"2666":[[134,476],[150,561]],"2667":[[136.66666666666666,473.3333333333333],[152.66666666666666,561]],"2668":[[139.33333333333334,470.6666666666667],[155.33333333333334,561]],"2669":[[142,468],[158,561]]},$=id=>document.getElementById(id),slider=$('seek'),imgs={};let idx=6,timer=null
+for(const k in shots){let im=new Image;im.src='data:image/jpeg;base64,'+shots[k];imgs[k]=im}
+function frame(which){let b=which==='b',n=(b?2649:2378)+idx,ctx=$(which).getContext('2d'),im=imgs[n],color=b?'#5cf2bf':'#ff996d';$('t'+which).textContent='01:'+(n/30-60).toFixed(2)
+if(!im.naturalWidth){im.onload=()=>frame(which);return}
+ctx.drawImage(im,0,0,744,700)
+if(!$('draw').checked)return
+let [a,h]=marks[n].map(([x,y])=>[x*2,(y-396)*2]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...h);ctx.lineCap='round';ctx.strokeStyle='#091a20';ctx.lineWidth=12;ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=8;ctx.stroke()
+for(let p of [a,h]){ctx.beginPath();ctx.arc(...p,10,0,Math.PI*2);ctx.fillStyle='#091a20';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=5;ctx.stroke()}
+}
+function show(i){idx=Math.min(20,Math.max(-5,i));slider.value=idx;frame('a');frame('b')
+$('read').textContent=idx===0?'右脚落地附近':(idx<0?'落地前 ':'落地后 ')+(Math.abs(idx)/30).toFixed(2)+' 秒'
+document.querySelectorAll('[data-pos]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.pos===idx))
+let [key,body]=idx<0?['跨向来球','观察右脚朝向和反向展开的左臂。两次动作都已经开始准备最后一大步。']:idx<3?['前脚接地','右脚承重，左臂帮助平衡。接下来不要只看脚，盯住上面那个代表肩膀的点。']:idx<11?['看肩和髋','第一次橙线趋近平，胸口继续下探。第二次前腿弯得更充分，肩膀仍高于髋部。练习时可以前倾，让腿也参与降低重心。']:['准备回位','第一次要多抬一段上身。参考第二次，右脚蹬地把髋送回去，同时让拍子回到身前。']
+$('note').innerHTML='<b>'+key+'</b>'+body}
+function stop(){clearInterval(timer);timer=null;$('toggle').textContent='慢放对比'}
+function play(restart=true){$('vid').pause();stop();if(restart)show(-5);$('toggle').textContent='暂停';timer=setInterval(()=>show(idx===20?-5:idx+1),1000/(30*+$('speed').value))}
+function jump(i){stop();show(i)}
+$('toggle').onclick=()=>timer?stop():play();$('prev').onclick=()=>jump(idx-1);$('next').onclick=()=>jump(idx+1)
+$('draw').onchange=()=>show(idx);$('speed').onchange=()=>{if(timer)play(false)};slider.oninput=()=>jump(+slider.value)
+document.querySelectorAll('[data-pos]').forEach(el=>el.onclick=()=>jump(+el.dataset.pos))
+document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{stop();let v=$('vid');v.currentTime=+el.dataset.jump;v.play();v.scrollIntoView({behavior:'smooth',block:'center'})})
+$('vid').onplay=stop
+document.onkeydown=e=>{if(e.target.matches('select,input,video'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(idx+(e.key==='ArrowLeft'?-1:1))}}
+document.onvisibilitychange=()=>{if(document.hidden)stop()};show(6)
+</script></html>
